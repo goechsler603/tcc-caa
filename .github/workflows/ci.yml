@@ -15,8 +15,10 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -25,10 +27,19 @@ jobs:
       - name: Dar permissão ao mvnw
         run: chmod +x mvnw
 
-      # Roda os testes (Testcontainers usa o Docker do runner)
-      # e o jacoco:check falha se a cobertura de linhas ficar abaixo de 75%
-      - name: Build e testes
-        run: ./mvnw -B verify
+      # Roda os testes (Testcontainers usa o Docker do runner), o jacoco:check
+      # (mínimo de 75% de linhas) e envia a análise ao SonarCloud
+      - name: Build, testes e análise SonarCloud
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          ./mvnw -B verify
+          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -Dsonar.projectKey=goechsler603_tcc-caa
+          -Dsonar.organization=goechsler603
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
 
       - name: Guardar relatório de cobertura
         if: always()
