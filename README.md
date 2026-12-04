@@ -11,7 +11,8 @@ Projeto de TCC / PAC extensionista do curso de Engenharia de Software da Católi
 **Sistema no ar:** https://caaama.duckdns.org · **Vídeo de demonstração:** https://youtu.be/uhNEMlx3Phg ·
 **Pôster:** [PDF A0](docs/poster/Poster_CAA_AMA_A0.pdf)
 
-![Tela principal: prancha em edição](docs/img/prancha.png)
+![Tela principal: prancha em edição](<img width="816" height="447" alt="prancha" src="https://github.com/user-attachments/assets/ea1538ab-a35b-4454-814e-32057659b3b0" />
+)
 
 ## Sobre o projeto
 
