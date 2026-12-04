@@ -133,7 +133,6 @@ problemas em [docs/DEPLOY.md](docs/DEPLOY.md). O modelo das variáveis está em
 
 - [Wiki do projeto](https://github.com/goechsler603/tcc-caa/wiki): requisitos, casos de uso, arquitetura (C4) e deploy
 - [Guia de deploy](docs/DEPLOY.md)
-- [Pôster (A0)](docs/poster/Poster_CAA_AMA_A0.pdf)
 
 ## Estrutura do repositório
 
