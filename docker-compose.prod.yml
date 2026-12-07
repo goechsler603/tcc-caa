@@ -55,7 +55,43 @@ services:
       - caddy_data:/data
       - caddy_config:/config
 
+  # --- Monitoramento: o backend expõe /actuator/prometheus (só na rede interna) ---
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    depends_on:
+      - backend
+    mem_limit: 384m
+    # Sem "ports": só o Grafana acessa o Prometheus.
+    volumes:
+      - ./monitoramento/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    mem_limit: 384m
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_SENHA:?defina GRAFANA_SENHA no .env.prod}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SERVER_ROOT_URL: https://${DOMINIO}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+    # Sem "ports": acessível só pelo Caddy, em /grafana
+    volumes:
+      - ./monitoramento/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoramento/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+
 volumes:
   pgdata:
   caddy_data:
   caddy_config:
+  prom_data:
+  grafana_data:
