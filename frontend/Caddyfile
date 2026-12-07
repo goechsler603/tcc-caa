@@ -5,6 +5,11 @@
 		reverse_proxy backend:8080
 	}
 
+	# Painel do Grafana (login próprio). /actuator NÃO é repassado: fica só na rede interna.
+	handle /grafana* {
+		reverse_proxy grafana:3000
+	}
+
 	handle {
 		root * /srv
 		try_files {path} /index.html

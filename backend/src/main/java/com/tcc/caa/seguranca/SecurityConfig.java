@@ -18,6 +18,9 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/health", "/api/auth/sessao", "/error").permitAll()
+                        // Monitoramento: o Caddy só repassa /api/*, então estes caminhos
+                        // só são alcançáveis pela rede interna do Docker (Prometheus).
+                        .requestMatchers("/actuator/health/**", "/actuator/prometheus").permitAll()
                         .anyRequest().authenticated())
                 .csrf(csrf -> csrf.spa())
                 .formLogin(form -> form
